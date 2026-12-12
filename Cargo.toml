@@ -37,7 +37,9 @@ reqwest = { version = "0.12.22", default-features = false, features = ["stream"]
 rivetkit = "=2.3.16"
 rivetkit-client = "=2.3.16"
 serde = { version = "1", features = ["derive"] }
-serde_json = "1.0.128"
+# `float_roundtrip` makes serde_json parse a float to the nearest f64. Without
+# it the parsed value can differ by an ulp, and the append path stores it.
+serde_json = { version = "1.0.128", features = ["float_roundtrip"] }
 sha2 = "0.10"
 tempfile = "3"
 tokio = { version = "1.44", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
