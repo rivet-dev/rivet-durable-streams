@@ -278,6 +278,15 @@ mod tests {
     }
 
     #[test]
+    fn json_append_keeps_large_numbers_exact() {
+        let encoded = process_json_append(b"1801439850948199.0", false).unwrap();
+        assert_eq!(encoded, b"1801439850948199.0,");
+        let read: serde_json::Value =
+            serde_json::from_slice(&format_json_messages(&[encoded])).unwrap();
+        assert_eq!(read[0].as_f64(), Some(1801439850948199.0));
+    }
+
+    #[test]
     fn offset_validation_matches_protocol_shape() {
         assert!(validate_offset("-1"));
         assert!(validate_offset(ZERO_OFFSET));
